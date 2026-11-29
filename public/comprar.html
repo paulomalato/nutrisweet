@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprar – Nutri Sweet</title>
+<meta name="theme-color" content="#17391f">
+<link rel="icon" href="img/frasco-mini.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="pg-compra">
+<header class="topo"><div class="wrap">
+  <a class="logo" href="index.html">Nutri Sweet</a>
+  <nav><a href="index.html">← Voltar ao site</a></nav>
+</div></header>
+<main class="wrap" id="comprar">
+  <h1 class="tit">Faça seu pedido</h1>
+  <p class="sub">Preencha seus dados e finalizamos pelo WhatsApp.</p>
+  <div class="loja">
+    <div class="prod">
+      <img src="img/frasco-mini.jpg" alt="Frasco de Nutri Sweet 100 g" width="240" height="360">
+      <div>
+        <h3 id="pnome">Nutri Sweet</h3><p id="pdesc"></p><div class="preco" id="ppreco"></div>
+        <div class="qtd"><button type="button" aria-label="Diminuir quantidade" id="menos">−</button><b id="q">1</b><button type="button" aria-label="Aumentar quantidade" id="mais">+</button></div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>WhatsApp com DDD<input name="telefone" required inputmode="tel" autocomplete="tel" placeholder="(91) 99999-9999"></label>
+      <label>Endereço de entrega<textarea name="endereco" rows="2" required autocomplete="street-address"></textarea></label>
+      <label>Observações (opcional)<input name="obs"></label>
+      <div class="total"><span>Total</span><b id="total"></b></div>
+      <button class="btn" id="enviar">Fazer pedido</button>
+      <a class="btn zap" id="zapPedido">Prefiro pedir pelo WhatsApp</a>
+      <div id="msg" role="status"></div>
+    </form>
+  </div>
+</main>
+<footer><div class="wrap">Nutri Sweet · Pará. Este produto não substitui medicamentos.</div></footer>
+<script src="config.js"></script><script src="loja.js"></script>
+</body></html>

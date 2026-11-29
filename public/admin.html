@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>Pedidos – Nutri Sweet</title>
+
+    <style>
+      body {
+        font: 16px system-ui;
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 0 16px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        padding: 8px;
+      }
+      .p {
+        border: 1px solid #8886;
+        border-radius: 10px;
+        padding: 12px;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Pedidos</h1>
+    <input id="t" type="password" placeholder="Senha do admin" />
+    <button onclick="carregar()">Entrar</button>
+    <div id="l"></div>
+    <script>
+      const R = (c) =>
+        (c / 100).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const H = () => ({
+        "X-Admin-Token": document.getElementById("t").value,
+        "Content-Type": "application/json",
+      });
+      async function carregar() {
+        const r = await fetch("/api/pedidos", { headers: H() });
+        const l = document.getElementById("l");
+        if (!r.ok) {
+          l.textContent = "Senha inválida.";
+          return;
+        }
+        const ps = await r.json();
+        l.innerHTML = ps.length
+          ? ps
+              .map(
+                (
+                  p,
+                ) => `<div class="p"><b>#${p.id}</b> · ${esc(p.criado)} · ${R(p.total_centavos)}<br>
+${esc(p.nome)} · <a href="https://wa.me/55${esc(p.telefone.replace(/\D/g, ""))}">${esc(p.telefone)}</a><br>${esc(p.endereco)}<br>
+${p.itens.map((i) => `${i.qtd}× ${esc(i.nome)}`).join(", ")}${p.obs ? "<br><i>" + esc(p.obs) + "</i>" : ""}<br>
+<select onchange="mudar(${p.id},this.value)">${["novo", "pago", "enviado", "cancelado"].map((s) => `<option ${s == p.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>`,
+              )
+              .join("")
+          : "Nenhum pedido ainda.";
+      }
+      async function mudar(id, status) {
+        await fetch("/api/pedidos/status", {
+          method: "POST",
+          headers: H(),
+          body: JSON.stringify({ id, status }),
+        });
+      }
+    </script>
+  </body>
+</html>
