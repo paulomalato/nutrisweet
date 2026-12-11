@@ -1,0 +1,3 @@
+[build]
+  # Plain static site (HTML/CSS/JS) — no build step needed.
+  publish = "public"
